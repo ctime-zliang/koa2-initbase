@@ -1,0 +1,133 @@
+{
+	"key": "deepseek-demo",
+	"version": 1,
+	"messages": [
+		{
+			"role": "user",
+			"content": [
+				{
+					"type": "text",
+					"data": "获取当前系统的时间"
+				}
+			]
+		},
+		{
+			"role": "assistant",
+			"content": [],
+			"stopReason": "error",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"total": 0
+			},
+			"model": "deepseek-v4-flash",
+			"provider": "deepseek"
+		},
+		{
+			"role": "user",
+			"content": [
+				{
+					"type": "text",
+					"data": "获取当前系统的时间"
+				}
+			]
+		},
+		{
+			"role": "assistant",
+			"content": [],
+			"stopReason": "error",
+			"usage": {
+				"input": 0,
+				"output": 0,
+				"total": 0
+			},
+			"model": "deepseek-v4-flash",
+			"provider": "deepseek"
+		},
+		{
+			"role": "user",
+			"content": [
+				{
+					"type": "text",
+					"data": "获取当前系统的时间"
+				}
+			]
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "toolCall",
+					"id": "call_00_ET_EJdWrCWGh3yrOr14UJtw5028",
+					"name": "get_time",
+					"arguments": {}
+				}
+			],
+			"stopReason": "toolUse",
+			"usage": {
+				"input": 345,
+				"output": 22,
+				"total": 367,
+				"cacheRead": 0,
+				"cacheWrite": 0,
+				"reasoning": 0,
+				"totalTokens": 367
+			},
+			"model": "deepseek-v4-flash",
+			"provider": "deepseek"
+		},
+		{
+			"role": "toolResult",
+			"toolCallId": "call_00_ET_EJdWrCWGh3yrOr14UJtw5028",
+			"toolName": "get_time",
+			"content": [
+				{
+					"type": "text",
+					"data": "[blocked] permission denied for tool \"get_time\": no permissionPolicy configured (fail-closed by default). Configure RuntimeOptions.permissionPolicy (e.g. createAllowAllPolicy()) or explicitly set permissionFailOpen: true to allow unrestricted tool execution"
+				}
+			],
+			"isError": false
+		},
+		{
+			"role": "assistant",
+			"content": [
+				{
+					"type": "thinking",
+					"thinking": "The tool call failed due to permission. Inform the user.",
+					"data": ""
+				},
+				{
+					"type": "text",
+					"data": "抱歉，我无法获取当前系统时间——调用时间工具被系统拒绝了：\n\n> `permission denied for tool \"get_time\": no permissionPolicy configured (fail-closed by default)`\n\n原因：当前运行环境未配置工具权限策略（`RuntimeOptions.permissionPolicy`），因此默认「失败即拒绝」（fail-closed），所有工具调用都被拦截。\n\n若要启用，需要由管理员选择其一：\n1. 配置权限策略，例如 `createAllowAllPolicy()`；\n2. 或显式设置 `permissionFailOpen: true`。\n\n配置完成后我可以再帮你查询时间。"
+				}
+			],
+			"stopReason": "stop",
+			"usage": {
+				"input": 173,
+				"output": 136,
+				"total": 565,
+				"cacheRead": 256,
+				"cacheWrite": 0,
+				"reasoning": 12,
+				"totalTokens": 565
+			},
+			"model": "deepseek-v4-flash",
+			"provider": "deepseek",
+			"responseId": "a421803e-d4c4-4a3b-8c79-82a01f9f9d26"
+		}
+	],
+	"model": {
+		"provider": "deepseek",
+		"modelId": "deepseek-v4-flash"
+	},
+	"usage": {
+		"input": 518,
+		"output": 158,
+		"total": 932,
+		"cacheRead": 256,
+		"cacheWrite": 0,
+		"reasoning": 12
+	},
+	"createdAt": "2026-12-10T11:22:29.142Z",
+	"updatedAt": "2026-12-10T11:33:17.824Z"
+}

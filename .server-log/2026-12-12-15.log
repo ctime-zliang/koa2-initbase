@@ -1,0 +1,490 @@
+2026-12-12T07:32:45.015Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:33:21.082Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:33:41.466Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:33:44.854Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:35:02.654Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:35:41.751Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:35:45.784Z ERROR [daad57f6-d967-40ac-8854-5991b2208f83] [server/koa/error] { event: 'system/koa-error',
+  status: 500,
+  requestId: 'daad57f6-d967-40ac-8854-5991b2208f83',
+  method: 'GET',
+  url: '/',
+  err:
+   { Error: ENOENT: no such file or directory, open 'D:\WebDevsDocument\local-project\koa2-initbase\dist\app\view\template\home\content.ejs'
+       at Object.openSync (node:fs:555:18)
+       at Object.readFileSync [as fileLoader] (node:fs:439:35)
+       at fileLoader (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:273:18)
+       at handleCache (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:213:16)
+       at D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:240:20
+       at new Promise (<anonymous>)
+       at tryHandleCache (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:238:14)
+       at exports.renderFile (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:485:10)
+       at app.context.render (D:\WebDevsDocument\local-project\koa2-initbase\dist\module\pageView\ejsView.js:35:46)
+       at ServerResponse.flush (D:\WebDevsDocument\local-project\koa2-initbase\dist\lib\response\ServerResponse.js:64:27)
+     errno: -4058,
+     code: 'ENOENT',
+     syscall: 'open',
+     path: 'D:\\WebDevsDocument\\local-project\\koa2-initbase\\dist\\app\\view\\template\\home\\content.ejs' } }
+2026-12-12T07:35:45.786Z ERROR [server/koa-server/request] request completed { type: 'access',
+  requestId: 'daad57f6-d967-40ac-8854-5991b2208f83',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 500,
+  durationMs: 4.95,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 207 }
+2026-12-12T07:36:16.935Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:36:19.782Z ERROR [613e9633-8e62-4151-bbd7-2018210afc4a] [server/koa/error] { event: 'system/koa-error',
+  status: 500,
+  requestId: '613e9633-8e62-4151-bbd7-2018210afc4a',
+  method: 'GET',
+  url: '/',
+  err:
+   { Error: ENOENT: no such file or directory, open 'D:\WebDevsDocument\local-project\koa2-initbase\dist\app\view\template\home\content.ejs'
+       at Object.openSync (node:fs:555:18)
+       at Object.readFileSync [as fileLoader] (node:fs:439:35)
+       at fileLoader (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:273:18)
+       at handleCache (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:213:16)
+       at D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:240:20
+       at new Promise (<anonymous>)
+       at tryHandleCache (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:238:14)
+       at exports.renderFile (D:\WebDevsDocument\local-project\koa2-initbase\node_modules\ejs\lib\ejs.js:485:10)
+       at app.context.render (D:\WebDevsDocument\local-project\koa2-initbase\dist\module\pageView\ejsView.js:35:46)
+       at ServerResponse.flush (D:\WebDevsDocument\local-project\koa2-initbase\dist\lib\response\ServerResponse.js:64:27)
+     errno: -4058,
+     code: 'ENOENT',
+     syscall: 'open',
+     path: 'D:\\WebDevsDocument\\local-project\\koa2-initbase\\dist\\app\\view\\template\\home\\content.ejs' } }
+2026-12-12T07:36:19.786Z ERROR [server/koa-server/request] request completed { type: 'access',
+  requestId: '613e9633-8e62-4151-bbd7-2018210afc4a',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 500,
+  durationMs: 6.83,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 207 }
+2026-12-12T07:38:35.237Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:38:38.082Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '8698e1fd-b2c0-48bc-9f85-4a3aa4f7663a',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 200,
+  durationMs: 5.44,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 1377 }
+2026-12-12T07:38:38.140Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '9213cf4e-c896-4e23-bc32-709645b4d9a5',
+  method: 'GET',
+  url: '/static/home/home.css',
+  routeType: 'static',
+  status: 404,
+  durationMs: 0.7,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 9 }
+2026-12-12T07:38:54.144Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:38:56.978Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '7270ee36-59ee-406d-a8fb-3de480e66c4c',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 200,
+  durationMs: 6.25,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 1377 }
+2026-12-12T07:38:57.013Z DEBUG [5129715b-0cf5-4f3a-a2e6-fc3e67369002] [server/koa-server/request] request completed { type: 'access',
+  requestId: '5129715b-0cf5-4f3a-a2e6-fc3e67369002',
+  method: 'GET',
+  url: '/public/utils.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 3.7,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 153 }
+2026-12-12T07:38:57.027Z DEBUG [4bb3edf1-9f50-44c4-a314-975b9a348f6d] [server/koa-server/request] request completed { type: 'access',
+  requestId: '4bb3edf1-9f50-44c4-a314-975b9a348f6d',
+  method: 'GET',
+  url: '/home/home.css',
+  routeType: 'static',
+  status: 200,
+  durationMs: 1.26,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 40 }
+2026-12-12T07:38:57.042Z DEBUG [06aad086-2891-4d74-afa2-6a440fb1c50c] [server/koa-server/request] request completed { type: 'access',
+  requestId: '06aad086-2891-4d74-afa2-6a440fb1c50c',
+  method: 'GET',
+  url: '/home/home.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 1.44,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT; Windows NT 10.0; zh-CN) WindowsPowerShell/5.1.19041.3031',
+  bytes: 1784 }
+2026-12-12T07:40:29.502Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:41:05.637Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '1f972249-cecb-4739-b9c8-5789b4032868',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 200,
+  durationMs: 10.33,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 521 }
+2026-12-12T07:41:05.676Z DEBUG [1e11a82a-4c60-48eb-b07d-4f596f73cc85] [server/koa-server/request] request completed { type: 'access',
+  requestId: '1e11a82a-4c60-48eb-b07d-4f596f73cc85',
+  method: 'GET',
+  url: '/public/utils.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 6.8,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 153 }
+2026-12-12T07:41:05.677Z DEBUG [12459bc4-82ba-490b-a997-ef9e19d971a3] [server/koa-server/request] request completed { type: 'access',
+  requestId: '12459bc4-82ba-490b-a997-ef9e19d971a3',
+  method: 'GET',
+  url: '/home/home.css',
+  routeType: 'static',
+  status: 200,
+  durationMs: 6.51,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 40 }
+2026-12-12T07:41:05.679Z DEBUG [256dbbb3-c233-492d-ab7e-f404c74829ce] [server/koa-server/request] request completed { type: 'access',
+  requestId: '256dbbb3-c233-492d-ab7e-f404c74829ce',
+  method: 'GET',
+  url: '/home/home.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 6.88,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36' }
+2026-12-12T07:41:05.752Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '1424f37c-8f07-4069-b535-74b03fb1c0c5',
+  method: 'POST',
+  url: '/api/home/postAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 59.32,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 138 }
+2026-12-12T07:41:05.754Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'f316219a-0f42-43fc-99a5-297fed8fe978',
+  method: 'POST',
+  url: '/api/translation/baiduTranslation',
+  routeType: 'api',
+  status: 404,
+  durationMs: 1.04,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 65 }
+2026-12-12T07:41:05.755Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'bdfcaa97-cdcf-4bfd-88f9-fb50f3015e86',
+  method: 'GET',
+  url: '/api/home/getAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 62.69,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 122 }
+2026-12-12T07:41:05.766Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '36ddf34d-59a3-4e84-af9d-c6b0aee13c09',
+  method: 'GET',
+  url: '/favicon.ico',
+  routeType: 'static',
+  status: 404,
+  durationMs: 0.68,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 9 }
+2026-12-12T07:41:08.175Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '754963fc-f52d-402c-a084-39638059aac9',
+  method: 'GET',
+  url: '/.well-known/appspecific/com.chrome.devtools.json',
+  routeType: 'static',
+  status: 404,
+  durationMs: 0.7,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 9 }
+2026-12-12T07:41:08.256Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '6174a258-88fb-4a87-9727-5d8b5ce663d0',
+  method: 'GET',
+  url: '/home/home.css',
+  routeType: 'static',
+  status: 304,
+  durationMs: 3.26,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36' }
+2026-12-12T07:41:10.647Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '96b293d5-e187-4b47-a0e9-fb8923e07d17',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 200,
+  durationMs: 2.87,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 521 }
+2026-12-12T07:41:10.673Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '3223e312-eb6b-4a10-80aa-ee0673f68aeb',
+  method: 'GET',
+  url: '/.well-known/appspecific/com.chrome.devtools.json',
+  routeType: 'static',
+  status: 404,
+  durationMs: 0.99,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 9 }
+2026-12-12T07:41:10.678Z DEBUG [0bf32edd-008c-456b-b442-83f06876f84f] [server/koa-server/request] request completed { type: 'access',
+  requestId: '0bf32edd-008c-456b-b442-83f06876f84f',
+  method: 'GET',
+  url: '/public/utils.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 8.24,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 153 }
+2026-12-12T07:41:10.680Z DEBUG [74e9860e-c0e2-4aae-9e31-54453c96e6ea] [server/koa-server/request] request completed { type: 'access',
+  requestId: '74e9860e-c0e2-4aae-9e31-54453c96e6ea',
+  method: 'GET',
+  url: '/home/home.css',
+  routeType: 'static',
+  status: 200,
+  durationMs: 8.06,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 40 }
+2026-12-12T07:41:10.682Z DEBUG [66964f23-4609-48a8-979d-ec12b12a79f4] [server/koa-server/request] request completed { type: 'access',
+  requestId: '66964f23-4609-48a8-979d-ec12b12a79f4',
+  method: 'GET',
+  url: '/home/home.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 7.56,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36' }
+2026-12-12T07:41:10.698Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '4ea1b982-7963-4a0a-867d-749a73e4811e',
+  method: 'POST',
+  url: '/api/home/postAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 1.33,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 138 }
+2026-12-12T07:41:10.761Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '6ee47d67-3434-4f95-9a1c-28f1d71d0281',
+  method: 'POST',
+  url: '/api/translation/baiduTranslation',
+  routeType: 'api',
+  status: 404,
+  durationMs: 1.22,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 65 }
+2026-12-12T07:41:10.780Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'fc5fec27-5e9f-4ad4-950a-b760f8253413',
+  method: 'GET',
+  url: '/api/home/getAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 83.85,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 122 }
+2026-12-12T07:42:44.801Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:42:50.543Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:43:03.124Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:43:09.311Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:43:22.211Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:43:50.875Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:43:55.529Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:44:00.777Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:44:09.792Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:45:17.475Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:47:23.010Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:48:34.026Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:48:39.346Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:49:13.310Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:50:39.998Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:51:12.742Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:51:17.250Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:51:55.276Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '6486baf7-cb4e-4149-8d39-c0def108bb9d',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 200,
+  durationMs: 8.84,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 521 }
+2026-12-12T07:51:55.311Z DEBUG [619746f0-de2c-46a7-a520-376d647c5009] [server/koa-server/request] request completed { type: 'access',
+  requestId: '619746f0-de2c-46a7-a520-376d647c5009',
+  method: 'GET',
+  url: '/home/home.css',
+  routeType: 'static',
+  status: 200,
+  durationMs: 7.53,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 40 }
+2026-12-12T07:51:55.311Z DEBUG [a63fefd9-3da9-46c2-9e8b-ea0be65cebaf] [server/koa-server/request] request completed { type: 'access',
+  requestId: 'a63fefd9-3da9-46c2-9e8b-ea0be65cebaf',
+  method: 'GET',
+  url: '/public/utils.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 7.64,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 153 }
+2026-12-12T07:51:55.312Z DEBUG [18663a08-8641-4796-8f7d-1404b28f95d3] [server/koa-server/request] request completed { type: 'access',
+  requestId: '18663a08-8641-4796-8f7d-1404b28f95d3',
+  method: 'GET',
+  url: '/home/home.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 7.88,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36' }
+2026-12-12T07:51:55.322Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '02f9fe6a-e2c6-41ef-bf27-1447689d6606',
+  method: 'GET',
+  url: '/.well-known/appspecific/com.chrome.devtools.json',
+  routeType: 'static',
+  status: 404,
+  durationMs: 0.85,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 9 }
+2026-12-12T07:51:55.342Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'c5b917b9-49dd-41ef-8515-a123aae569b3',
+  method: 'POST',
+  url: '/api/home/postAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 12.6,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 138 }
+2026-12-12T07:51:55.344Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'c17dce82-e82b-477c-89dd-83a3e10d27cf',
+  method: 'POST',
+  url: '/api/translation/baiduTranslation',
+  routeType: 'api',
+  status: 404,
+  durationMs: 1.11,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 65 }
+2026-12-12T07:51:55.345Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'a36a4c04-9f1e-4aa1-bafa-afb12fff220c',
+  method: 'GET',
+  url: '/api/home/getAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 0.79,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 122 }
+2026-12-12T07:52:21.148Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:52:43.779Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:52:50.315Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:53:05.152Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:53:09.298Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'b1c4a522-9d98-426c-b05b-bff185b79e2b',
+  method: 'GET',
+  url: '/',
+  routeType: 'page',
+  status: 200,
+  durationMs: 11.1,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 521 }
+2026-12-12T07:53:09.329Z DEBUG [server/koa-server/request] request completed { type: 'access',
+  requestId: '71433a56-286d-4c1b-aee2-6f1abfdaf55a',
+  method: 'GET',
+  url: '/.well-known/appspecific/com.chrome.devtools.json',
+  routeType: 'static',
+  status: 404,
+  durationMs: 0.83,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 9 }
+2026-12-12T07:53:09.335Z DEBUG [0778a075-11ba-4423-910d-3d0f2fb47812] [server/koa-server/request] request completed { type: 'access',
+  requestId: '0778a075-11ba-4423-910d-3d0f2fb47812',
+  method: 'GET',
+  url: '/public/utils.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 10.59,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 153 }
+2026-12-12T07:53:09.337Z DEBUG [193fdfed-5c28-4544-a85c-292c43f0f8d4] [server/koa-server/request] request completed { type: 'access',
+  requestId: '193fdfed-5c28-4544-a85c-292c43f0f8d4',
+  method: 'GET',
+  url: '/home/home.css',
+  routeType: 'static',
+  status: 200,
+  durationMs: 10.37,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 40 }
+2026-12-12T07:53:09.339Z DEBUG [ae69e482-30d7-4430-8adb-2c09fabab3cd] [server/koa-server/request] request completed { type: 'access',
+  requestId: 'ae69e482-30d7-4430-8adb-2c09fabab3cd',
+  method: 'GET',
+  url: '/home/home.js',
+  routeType: 'static',
+  status: 200,
+  durationMs: 11.26,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36' }
+2026-12-12T07:53:09.363Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: '76c9907b-7cbb-480e-b014-c10f1ac2a71c',
+  method: 'POST',
+  url: '/api/home/postAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 10.44,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 138 }
+2026-12-12T07:53:09.369Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'de11ffbd-9e99-4f62-adee-53db42e7fd85',
+  method: 'GET',
+  url: '/api/home/getAPITest',
+  routeType: 'api',
+  status: 200,
+  durationMs: 5.73,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 122 }
+2026-12-12T07:53:09.696Z INFO [server/koa-server/request] request completed { type: 'access',
+  requestId: 'dd8c9c35-10f6-4e2c-8e2a-5cf271887400',
+  method: 'POST',
+  url: '/api/translation/baiduTranslation',
+  routeType: 'api',
+  status: 200,
+  durationMs: 332.22,
+  ip: '127.0.0.1',
+  userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36',
+  bytes: 210 }
+2026-12-12T07:53:45.202Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }
+2026-12-12T07:53:45.513Z INFO [server/koa-server/start] server started at http://127.0.0.1:12001 { event: 'system/koa-server-start', host: '127.0.0.1', port: 12001 }

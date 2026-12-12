@@ -5,3 +5,4 @@ dist
 node_modules
 node_modules.zip
 node_modules.rar
+src/envs/index.ts

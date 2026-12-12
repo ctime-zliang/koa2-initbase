@@ -1,9 +1,41 @@
 import http from 'http'
 import https from 'https'
-import { TProxyResponse } from '../types/services'
-import { EHttpMethods } from '../config/enums'
-import { proxyRequestConfig } from '../config/proxy'
 import { httpStatus } from './HttpStatus'
+import { EHttpMethods } from '../config/config'
+import { proxyRequestConfig } from '../config/proxy'
+
+type TProxyResponseHeaders = {
+	get: (key: string) => string | string[] | null | undefined
+	raw?: () => http.IncomingHttpHeaders
+	set?: (key: string, value: string) => void
+}
+
+type TProxyResponse = {
+	readonly headers?: TProxyResponseHeaders
+	/**
+	 * 响应体的文本形式 (流式模式下为空串)
+	 */
+	readonly content: string
+	/**
+	 * 响应体:
+	 * 		- 缓冲模式: 原始字节 Buffer (二进制安全)
+	 * 		- 流式模式: 原始可读流 (http.IncomingMessage)
+	 */
+	readonly body?: Buffer | http.IncomingMessage
+	/**
+	 * 是否为流式响应 (body 为可读流)
+	 */
+	readonly isStream?: boolean
+	readonly status: number
+	readonly statusText?: string
+	readonly url: string
+	readonly res: http.IncomingMessage | null
+	readonly err: unknown
+	readonly buffer?: () => Promise<Buffer>
+	readonly arrayBuffer?: () => Promise<ArrayBuffer>
+	readonly json?: () => Promise<any>
+	readonly text?: () => Promise<string>
+}
 
 /**
  * 全局共享的连接复用 Agent

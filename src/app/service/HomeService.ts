@@ -8,8 +8,8 @@ export class HomeService extends BaseService {
 		this.homeModel = new HomeModel()
 	}
 
-	async fetchData(): Promise<Record<string, any>> {
-		const fetchListRes: Record<string, any> = await this.homeModel.fetchData()
-		return { ...fetchListRes, serviceName: '[home service]' }
+	async fetchData(): Promise<Record<string, unknown>> {
+		const fetchListRes: Record<string, unknown> = await this.homeModel.fetchData()
+		return { ...fetchListRes, serviceName: '[h-s]' }
 	}
 }

@@ -1,8 +1,7 @@
-import { EDocumentType } from '../../config/enums'
+import { EDocumentType } from '../../config/config'
 import { TKoaContextExtend } from '../../types/services'
 import { httpStatus } from '../../utils/HttpStatus'
 import { responseStatus } from '../../utils/ResponseStatus'
-import { sanitizeDeep } from '../../utils/sanitize'
 
 export class ServerResponse {
 	private _isSet: boolean
@@ -62,11 +61,11 @@ export class ServerResponse {
 	public resetDefaults(
 		status: number = httpStatus.OK.status,
 		code: number = responseStatus.OK.status,
-		msg: string = responseStatus.OK.message()
+		message: string = responseStatus.OK.message()
 	): void {
 		this._status = status
 		this._code = code
-		this._message = msg
+		this._message = message
 		this._data = null
 		this._outType = EDocumentType.UNKNOWN
 	}
@@ -75,6 +74,9 @@ export class ServerResponse {
 		switch (this.outType) {
 			case EDocumentType.VIEW: {
 				const { view, params } = this.data as { view: string; params: Record<string, any> }
+				if (typeof ctx.render !== 'function') {
+					throw new Error(`[ServerResponse] view engine is not registered, cannot render "${view}" (ctx.render is undefined)`)
+				}
 				ctx.status = this.status
 				await ctx.render(view, params)
 				return this
@@ -85,21 +87,9 @@ export class ServerResponse {
 				ctx.body = JSON.stringify(this.toJSON())
 				return this
 			}
-			case EDocumentType.HTML: {
-				ctx.status = this.status
-				ctx.body = this.data
-				return this
-			}
-			case EDocumentType.TEXT: {
-				ctx.status = this.status
-				ctx.body = this.data
-				return this
-			}
-			case EDocumentType.BINARY: {
-				ctx.status = this.status
-				ctx.body = this.data
-				return this
-			}
+			/**
+			 * HTML / TEXT / BINARY / 未设置: 原样输出, Content-Type 由 Koa 按 body 类型推断
+			 */
 			default: {
 				ctx.status = this.status
 				ctx.body = this.data
@@ -122,15 +112,10 @@ export class ServerResponse {
 		return this
 	}
 
-	/**
-	 * 设置视图渲染
-	 * 		- 默认对传入模板的 params 做深度 HTML 转义, 消除反射型 XSS
-	 * 		- 若某些字段需要输出原始 HTML, 可将 escape 置为 false
-	 */
-	public setView(view: string, params: Record<string, any> = {}, escape: boolean = true): ServerResponse {
+	public setView(view: string, params: Record<string, any> = {}): ServerResponse {
 		this._isSet = true
 		this._outType = EDocumentType.VIEW
-		this._data = { view, params: escape ? sanitizeDeep(params) : params }
+		this._data = { view, params }
 		return this
 	}
 

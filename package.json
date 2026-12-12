@@ -2,13 +2,19 @@
 	"name": "koa2-initbase",
 	"version": "1.0.0",
 	"description": "koa2-initbase",
-	"main": "dist/app.js",
+	"main": "dist/koa-app.js",
 	"scripts": {
 		"prettier:write": "prettier --write .",
 		"prettier:check": "prettier --check .",
-		"nodemon:koa-app:dev": "nodemon",
-		"build:koa-app:dev": "tsc -p tsconfig.json --watch",
-		"clean": "rimraf dist"
+		"clean": "rimraf dist",
+		"/..0../": "",
+		"build:koa-app:dev": "node scripts/build.mjs --mode development -p tsconfig.json --watch",
+		"build:koa-app:test": "node scripts/build.mjs --mode test -p tsconfig.json --watch",
+		"build:koa-app:stage": "node scripts/build.mjs --mode stage -p tsconfig.json --watch",
+		"build:koa-app:prod": "node scripts/build.mjs --mode prod -p tsconfig.json --watch",
+		"nodemon:koa-app:dist": "nodemon --config nodemon.dist.json",
+		"/..1../": "",
+		"example:deepseek": "tsx src/lib/aipack/agent/$instance/deepseek.ts"
 	},
 	"keywords": [
 		"koa",
@@ -19,11 +25,14 @@
 	"license": "ISC",
 	"dependencies": {
 		"@koa/cors": "^5.0.0",
+		"dompurify": "^3.5.1",
 		"koa": "^2.15.3",
 		"koa-bodyparser": "^4.4.1",
 		"koa-ejs": "^4.3.0",
 		"koa-router": "^12.0.1",
-		"openai": "^7.32.0"
+		"openai": "^7.32.0",
+		"sanitize-html": "^2.18.2",
+		"tsx": "^4.23.15"
 	},
 	"devDependencies": {
 		"@types/koa": "^2.15.0",

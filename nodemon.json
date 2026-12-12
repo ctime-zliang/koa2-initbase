@@ -1,6 +1,6 @@
 {
 	"watch": ["src"],
 	"ext": "ts,json",
-	"ignore": ["dist", "node_modules"],
-	"exec": "ts-node ./src/koaApp.ts"
+	"ignore": ["dist", "node_modules", "src/envs/index.ts"],
+	"exec": "node scripts/build.mjs --mode development --gen-only && tsx ./src/koa-app.ts"
 }

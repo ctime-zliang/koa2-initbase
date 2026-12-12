@@ -26,7 +26,7 @@ export class HomeController extends Controller {
 		serRes.setJson({
 			...serviceResult,
 			...(ctx.requestParams || {}),
-			controllerName: '[home controller] get-api',
+			controllerName: '[h-c]',
 		})
 	}
 
@@ -35,7 +35,7 @@ export class HomeController extends Controller {
 		serRes.setJson({
 			...serviceResult,
 			...(ctx.requestParams || {}),
-			controllerName: '[home controller] post-api',
+			controllerName: '[h-c]',
 		})
 	}
 }

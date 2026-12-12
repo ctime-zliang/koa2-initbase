@@ -1,6 +1,6 @@
 function getAPITest() {
 	window
-		.fetch('home/getAPITest', {
+		.fetch('api/home/getAPITest', {
 			method: 'GET',
 			headers: {
 				'Content-Type': 'application/json',
@@ -17,7 +17,7 @@ function getAPITest() {
 
 function postAPITest() {
 	window
-		.fetch('home/postAPITest', {
+		.fetch('api/home/postAPITest', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -37,7 +37,7 @@ function postAPITest() {
 
 function baiduTranslation() {
 	window
-		.fetch('translation/baiduTranslation', {
+		.fetch('api/translation/baiduTranslation', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',
@@ -69,9 +69,10 @@ function baiduTranslation() {
 		})
 }
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- manual debug helper, call is commented out below
 function deepseekTest() {
 	window
-		.fetch('openai/deepseek', {
+		.fetch('api/openai/deepseek', {
 			method: 'POST',
 			headers: {
 				'Content-Type': 'application/json',

@@ -1,6 +1,6 @@
 import { BaseService } from '../../lib/service/BaseService'
-import { BaiDuTranslationModel } from '../model/BaiDuTranslationModel'
 import { httpStatus } from '../../utils/HttpStatus'
+import { BaiDuTranslationModel } from '../model/BaiDuTranslationModel'
 import { BaiDuTranslationStatus } from '../status/BaiDuTranslationStatus'
 
 const BAIDU_LANG_MAP: Record<string, string> = {

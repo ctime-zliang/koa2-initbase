@@ -1,6 +1,5 @@
-import koa from 'koa'
 import { HomeController } from '../../app/controller/HomeController'
-import { EHttpMethods } from '../../config/enums'
+import { EHttpMethods } from '../../config/config'
 import { invokeAPI } from '../../lib/controller/Controller'
 import { TKoaContextExtend, TKoaRouteGroup } from '../../types/services'
 
@@ -13,20 +12,20 @@ export const homeAPIRoutes: TKoaRouteGroup = {
 			method: EHttpMethods.GET,
 			path: '/getAPITest',
 			action: invokeAPI(HomeController, 'getAPITest'),
-			before: async (ctx: TKoaContextExtend, next: koa.Next): Promise<boolean> => {
+			before: async (_ctx: TKoaContextExtend): Promise<boolean> => {
 				return true
 			},
-			after: async (ctx: TKoaContextExtend): Promise<any> => {},
+			after: async (_ctx: TKoaContextExtend): Promise<any> => {},
 		},
 		{
 			desc: 'Home Post API',
 			method: EHttpMethods.POST,
 			path: '/postAPITest',
 			action: invokeAPI(HomeController, 'postAPITest'),
-			before: async (ctx: TKoaContextExtend, next: koa.Next): Promise<boolean> => {
+			before: async (_ctx: TKoaContextExtend): Promise<boolean> => {
 				return true
 			},
-			after: async (ctx: TKoaContextExtend): Promise<any> => {},
+			after: async (_ctx: TKoaContextExtend): Promise<any> => {},
 		},
 	],
 }

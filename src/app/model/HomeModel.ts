@@ -8,7 +8,7 @@ export class HomeModel extends BaseModel {
 	async fetchData(): Promise<Record<string, any>> {
 		const res: Record<string, any> = {
 			results: {
-				modelName: `[home model]`,
+				modelName: `[h-m]`,
 			},
 		}
 		return res.results

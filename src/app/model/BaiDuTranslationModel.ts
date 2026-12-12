@@ -1,7 +1,7 @@
 import crypto from 'crypto'
 import { BaseModel } from '../../lib/model/BaseModel'
+import { EHttpMethods } from '../../config/config'
 import { proxyRequest } from '../../utils/proxyRequest'
-import { EHttpMethods } from '../../config/enums'
 
 const APP_ID: string = '20260911002682636'
 const SECRET_KEY: string = 'XcN_HKB9pEQBXTAoQ2gY'
