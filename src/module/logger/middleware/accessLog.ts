@@ -6,6 +6,7 @@ import { ERouteType } from '../../../config/config'
 import { resolveRouteType } from '../../../utils/router'
 import { requestContext } from '../../requestContexts'
 import { httpStatus } from '../../../utils/HttpStatus'
+import { ELoggerBlock } from '../../../config/logger.config'
 
 export function accessLog(basePath: string): (ctx: koa.Context, next: koa.Next) => Promise<void> {
 	const apiBasePath: string = createApiBasePath(basePath)
@@ -43,12 +44,13 @@ export function accessLog(basePath: string): (ctx: koa.Context, next: koa.Next) 
 					...(renderMode !== undefined ? { renderMode: String(renderMode) } : {}),
 					...(aborted ? { aborted: true } : {}),
 				}
+				const msgPrefix: string = `[${ELoggerBlock.Server}/request] request completed`
 				if (ctx.status >= httpStatus.ServerError.status) {
-					logger.error('[server/koa-server/request] request completed', params)
+					logger.error(msgPrefix, params)
 				} else if (routeType === ERouteType.STATIC) {
-					logger.debug('[server/koa-server/request] request completed', params)
+					logger.debug(msgPrefix, params)
 				} else {
-					logger.info('[server/koa-server/request] request completed', params)
+					logger.info(msgPrefix, params)
 				}
 			} catch (e) {
 				/**

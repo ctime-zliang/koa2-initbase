@@ -1,5 +1,6 @@
 import { toBoolean, toNumber, toStringList } from '../utils/parseValue'
 import { EHttpMethods } from './config'
+import { ELoggerBlock } from './logger.config'
 
 const corsAllowOrigins: Array<string> = toStringList(process.env.ENV_CORS_ALLOW_ORIGINS, [])
 const corsCredentials: boolean = toBoolean(process.env.ENV_CORS_CREDENTIALS, true)
@@ -10,8 +11,8 @@ const corsCredentials: boolean = toBoolean(process.env.ENV_CORS_CREDENTIALS, tru
  */
 if (corsAllowOrigins.includes('*') && corsCredentials) {
 	throw new Error(
-		'[server/config/cors] Invalid CORS configuration: wildcard origin "*" cannot be used together with credentials=true. ' +
-			'需为 ENV_CORS_ALLOW_ORIGINS 配置明确的来源白名单, 或将 ENV_CORS_CREDENTIALS 设为 false.'
+		`[${ELoggerBlock.System}/cors-config] Invalid CORS configuration: wildcard origin "*" cannot be used together with credentials=true. ` +
+			'需为 CORS_ALLOW_ORIGINS 配置明确的来源白名单, 或将 CORS_CREDENTIALS 设为 false.'
 	)
 }
 

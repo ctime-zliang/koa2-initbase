@@ -1,6 +1,7 @@
 import { toBoolean, toNumber } from '../utils/parseValue'
 import { ENV_RUN_MODE } from './config'
 import { EEnvMode } from './env'
+import { ELoggerBlock } from './logger.config'
 
 /**
  * 解析站点对外 origin (ENV_PUBLIC_ORIGIN)
@@ -15,10 +16,10 @@ function resolvePublicOrigin(raw: string): string {
 	try {
 		url = new URL(raw)
 	} catch {
-		throw new Error(`[server/config/ssr] Invalid ENV_PUBLIC_ORIGIN: ${raw}`)
+		throw new Error(`[${ELoggerBlock.System}/security-config] Invalid PUBLIC_ORIGIN: ${raw}`)
 	}
 	if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-		throw new Error(`[server/config/ssr] ENV_PUBLIC_ORIGIN must use http/https: ${raw}`)
+		throw new Error(`[${ELoggerBlock.System}/security-config] PUBLIC_ORIGIN must use http/https: ${raw}`)
 	}
 	return url.origin
 }

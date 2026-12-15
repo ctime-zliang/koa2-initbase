@@ -1,6 +1,7 @@
 import { logger } from './logger/logger'
 import { ESysEvent } from './SystemEvent'
 import { triggerShutdown } from '../utils/serverShutdown'
+import { ELoggerBlock } from '../config/logger.config'
 
 type TProcessHandlerSlot = {
 	onRejection: (reason: unknown) => void
@@ -47,10 +48,13 @@ export function installProcessHandlers({ exitOnUncaughtException }: { exitOnUnca
 			 * 仅记录, 进程继续服务
 			 * 不设置 exitCode, 避免之后正常关闭 (SIGTERM) 时以非 0 退出码结束而被误判为崩溃
 			 */
-			logger.error('[server/system/error] unhandled promise rejection', { event: ESysEvent.PROCESS_UNHANDLED_REJECTION, err: reason })
+			logger.error(`[${ELoggerBlock.Process}/promise-rejection] unhandled promise rejection`, {
+				event: ESysEvent.PROCESS_UNHANDLED_REJECTION,
+				err: reason,
+			})
 		},
 		onException: (err: Error): void => {
-			logger.error('[server/system/error] uncaught exception', { event: ESysEvent.PROCESS_UNHANDLED_EXCEPTION, err })
+			logger.error(`[${ELoggerBlock.Process}/exception] uncaught exception`, { event: ESysEvent.PROCESS_UNHANDLED_EXCEPTION, err })
 			process.exitCode = 1
 			if (exitOnUncaughtException) {
 				triggerShutdown('uncaughtException', 1)

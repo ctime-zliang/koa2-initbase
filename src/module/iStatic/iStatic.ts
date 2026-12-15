@@ -4,6 +4,7 @@ import type koa from 'koa'
 import { decode, fileType, isHidden, resolveSafePath, statOrNull } from '../fileSystem/fileUtils'
 import { IStaticError } from './IStaticError'
 import { httpStatus } from '../../utils/HttpStatus'
+import { ELoggerBlock } from '../../config/logger.config'
 
 /**
  * 静态文件发送选项
@@ -94,16 +95,16 @@ type TResolvedSendFileOptions = Required<Omit<TSendFileOptions, 'cacheControl' |
  */
 function resolveSendFileOptions(options: TSendFileOptions): TResolvedSendFileOptions {
 	if (!options || !options.root) {
-		throw new Error('[server/static] option "root" is required to serve files')
+		throw new Error(`[${ELoggerBlock.System}/static] option "root" is required to serve files`)
 	}
 	if (options.setHeaders && typeof options.setHeaders !== 'function') {
-		throw new TypeError('[server/static] option "setHeaders" must be function')
+		throw new TypeError(`[${ELoggerBlock.System}/static] option "setHeaders" must be function`)
 	}
 	let extensions: Array<string> | false = false
 	if (Array.isArray(options.extensions)) {
 		extensions = options.extensions.map((ext: unknown): string => {
 			if (typeof ext !== 'string') {
-				throw new TypeError('[server/static] option "extensions" must be array of strings or false')
+				throw new TypeError(`[${ELoggerBlock.System}/static] option "extensions" must be array of strings or false`)
 			}
 			return ext.startsWith('.') ? ext : `.${ext}`
 		})
@@ -169,8 +170,7 @@ function parseRange(header: string, size: number): { start: number; end: number 
 	if (!match || (match[1] === '' && match[2] === '')) {
 		return null
 	}
-	let start: number
-	let end: number
+	let [start, end]: [number, number] = [undefined!, undefined!]
 	if (match[1] === '') {
 		/**
 		 * 后缀区间 bytes = -N: 最后 N 个字节

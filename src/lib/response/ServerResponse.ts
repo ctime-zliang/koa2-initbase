@@ -1,4 +1,5 @@
 import { EDocumentType } from '../../config/config'
+import { ELoggerBlock } from '../../config/logger.config'
 import { TKoaContextExtend } from '../../types/services'
 import { httpStatus } from '../../utils/HttpStatus'
 import { responseStatus } from '../../utils/ResponseStatus'
@@ -75,7 +76,9 @@ export class ServerResponse {
 			case EDocumentType.VIEW: {
 				const { view, params } = this.data as { view: string; params: Record<string, any> }
 				if (typeof ctx.render !== 'function') {
-					throw new Error(`[ServerResponse] view engine is not registered, cannot render "${view}" (ctx.render is undefined)`)
+					throw new Error(
+						`[${ELoggerBlock.System}/response] view engine is not registered, cannot render "${view}" (ctx.render is undefined)`
+					)
 				}
 				ctx.status = this.status
 				await ctx.render(view, params)

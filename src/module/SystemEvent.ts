@@ -1,11 +1,10 @@
 import events, { EventEmitter } from 'events'
 import { logger } from './logger/logger'
 import { httpStatus } from '../utils/HttpStatus'
+import { ELoggerBlock } from '../config/logger.config'
 
 export enum ESysEvent {
 	SYSTEM_KOA_ERROR = 'system/koa-error',
-	SYSTEM_KOA_SSR_RENDER_ERROR = 'system/koa-ssr-render-error',
-	SYSTEM_KOA_SERVER_ERROR = 'system/koa-server-error',
 	SYSTEM_KOA_SERVER_START = 'system/koa-server-start',
 	SYSTEM_KOA_SERVER_STOP = 'system/koa-server-stop',
 	PROCESS_UNHANDLED_REJECTION = 'process/unhandled-rejection',
@@ -23,45 +22,26 @@ export class SystemEvent {
 }
 
 SystemEvent.sysEventEmitter.on(ESysEvent.SYSTEM_KOA_ERROR, (res: Record<string, any>): void => {
-	const fields: Record<string, unknown> = {
-		event: ESysEvent.SYSTEM_KOA_ERROR,
-		status: res.status,
-		requestId: res.requestId,
-		method: res.method,
-		url: res.url,
-		err: res.err,
-	}
-	res.status >= httpStatus.ServerError.status ? logger.error('[server/koa/error]', fields) : logger.warn('[server/koa/error]', fields)
+	res.status >= httpStatus.ServerError.status
+		? logger.error(`[${ELoggerBlock.System}/koa-error]`, res)
+		: logger.warn(`[${ELoggerBlock.System}/koa-error]`, res)
 })
-SystemEvent.sysEventEmitter.on(ESysEvent.SYSTEM_KOA_SSR_RENDER_ERROR, (res: Record<string, any>): void => {
-	const fields: Record<string, unknown> = {
-		event: ESysEvent.SYSTEM_KOA_SSR_RENDER_ERROR,
-		url: res.url ? logger.sanitizeUrl(res.url) : undefined,
-		isTimeout: !!res.isTimeout,
-		componentStack: res.componentStack,
-		err: res.error,
-	}
-	res.isTimeout
-		? logger.warn('[server/koa-ssr/error] SSR render timeout, fallback to CSR', fields)
-		: logger.error('[server/koa-ssr/error] SSR render failed, fallback to CSR', fields)
-})
-SystemEvent.sysEventEmitter.on(ESysEvent.SYSTEM_KOA_SERVER_ERROR, (res: Record<string, any>): void => {
-	logger.error('[server/koa-server/error]', { event: ESysEvent.SYSTEM_KOA_SERVER_ERROR, err: res.err })
-})
+
 SystemEvent.sysEventEmitter.on(ESysEvent.SYSTEM_KOA_SERVER_START, (res: Record<string, any>): void => {
 	if (res.error) {
-		logger.error('[server/koa-server/start] failed to start server', { event: ESysEvent.SYSTEM_KOA_SERVER_START, err: res.error })
+		logger.error(`[${ELoggerBlock.Server}/server-start] failed to start server`, { event: ESysEvent.SYSTEM_KOA_SERVER_START, err: res.error })
 		return
 	}
-	logger.info(`[server/koa-server/start] server started at http://${res.hostname}:${res.port}`, {
+	logger.info(`[${ELoggerBlock.Server}/server-start] server started at http://${res.hostname}:${res.port}`, {
 		event: ESysEvent.SYSTEM_KOA_SERVER_START,
 		host: res.hostname,
 		port: res.port,
 	})
 })
+
 SystemEvent.sysEventEmitter.on(ESysEvent.SYSTEM_KOA_SERVER_STOP, (res: Record<string, any>): void => {
 	if (res.error) {
-		logger.error('[server/koa-server/stop] error during server close', {
+		logger.error(`[${ELoggerBlock.Server}/server-stop] error during server close`, {
 			event: ESysEvent.SYSTEM_KOA_SERVER_STOP,
 			signal: res.signal,
 			err: res.error,
@@ -69,8 +49,11 @@ SystemEvent.sysEventEmitter.on(ESysEvent.SYSTEM_KOA_SERVER_STOP, (res: Record<st
 		return
 	}
 	if (res.isTimeout) {
-		logger.error('[server/koa-server/stop] forced shutdown after timeout', { event: ESysEvent.SYSTEM_KOA_SERVER_STOP, signal: res.signal })
+		logger.error(`[${ELoggerBlock.Server}/server-stop] forced shutdown after timeout`, {
+			event: ESysEvent.SYSTEM_KOA_SERVER_STOP,
+			signal: res.signal,
+		})
 		return
 	}
-	logger.info('[server/koa-server/stop] server stopped', { event: ESysEvent.SYSTEM_KOA_SERVER_STOP, signal: res.signal })
+	logger.info(`[${ELoggerBlock.Server}/server-stop] server stopped`, { event: ESysEvent.SYSTEM_KOA_SERVER_STOP, signal: res.signal })
 })

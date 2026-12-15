@@ -1,6 +1,7 @@
 import serverEnv from './index'
 import type { IServerEnv } from './types'
 import { EEnvMode } from '../config/env'
+import { ELoggerBlock } from '../config/logger.config'
 
 /**
  * 将构建时选定的 src/envs/server.<mode>.ts 写入 process.env
@@ -12,7 +13,7 @@ const env: IServerEnv = serverEnv
 
 const VALID_MODES: Array<string> = Object.values(EEnvMode)
 if (!VALID_MODES.includes(env.ENV_RUN_MODE)) {
-	throw new Error(`[server/envs/setup] invalid ENV_RUN_MODE "${env.ENV_RUN_MODE}" (valid: ${VALID_MODES.join(' / ')})`)
+	throw new Error(`[${ELoggerBlock.System}/env-setup] invalid ENV_RUN_MODE "${env.ENV_RUN_MODE}" (valid: ${VALID_MODES.join(' / ')})`)
 }
 
 for (const [key, value] of Object.entries(env) as Array<[string, string | undefined]>) {

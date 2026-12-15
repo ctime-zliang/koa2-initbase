@@ -20,7 +20,7 @@ export function listenHttpServer(app: koa): Server {
 	 * 启动阶段的错误 (如端口占用): 记录日志并退出
 	 */
 	const onStartupError = (err: Error): void => {
-		SystemEvent.sysEventEmitter.emit(ESysEvent.SYSTEM_KOA_SERVER_ERROR, { err })
+		SystemEvent.sysEventEmitter.emit(ESysEvent.SYSTEM_KOA_ERROR, { err })
 		process.exit(1)
 	}
 	server.once('error', onStartupError)
@@ -31,7 +31,7 @@ export function listenHttpServer(app: koa): Server {
 		 */
 		server.off('error', onStartupError)
 		server.on('error', (err: Error): void => {
-			SystemEvent.sysEventEmitter.emit(ESysEvent.SYSTEM_KOA_SERVER_ERROR, { err })
+			SystemEvent.sysEventEmitter.emit(ESysEvent.SYSTEM_KOA_ERROR, { err })
 		})
 		const addressInfo: AddressInfo | string | null = server.address()
 		serverShutdown(server)

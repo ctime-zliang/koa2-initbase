@@ -4,6 +4,15 @@ import { ENV_RUN_MODE } from './config'
 import { ELogFormat, ELogLevel } from '../module/logger/config'
 import { EEnvMode } from './env'
 
+export enum ELoggerBlock {
+	System = 'System',
+	Server = 'Server',
+	Process = 'Process',
+	SSRPrefetch = 'SSRPrefetch',
+	SSR = 'SSR',
+	SEO = 'SEO',
+}
+
 const DEFAULT_REDACT_PARAMS: Array<string> = [
 	'token',
 	'access_token',
