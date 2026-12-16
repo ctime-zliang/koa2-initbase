@@ -1,4 +1,4 @@
-export abstract class IError extends Error {
+export abstract class KoaError extends Error {
 	private readonly _name: string
 	private _status: number
 	constructor(name: string, status: number, message: string) {
